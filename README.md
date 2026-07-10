@@ -77,7 +77,7 @@ This project includes a pre-populated SQLite database file with realistic demo d
    - **Password:** bbb12345
 
 ## Online deployment link
-
+https://music-streaming-project-hujinxian.onrender.com
 ## Browser-Based Testing Scenario
 
 1. **Anonymous Browsing:** Access the Home page. You can view the music catalog, but you cannot access or create playlists.

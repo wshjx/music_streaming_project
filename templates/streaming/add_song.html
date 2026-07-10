@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 card p-4 shadow">
+        <h3 class="mb-4 text-warning"><i class="fas fa-plus-circle me-2"></i>Aggiungi Canzone al Catalogo</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">Titolo del brano</label>
+                <input type="text" name="title" class="form-control" placeholder="Inserisci il titolo" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Artista / Band</label>
+                <input type="text" name="artist" class="form-control" placeholder="Inserisci l'artista" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Genere Musicale</label>
+                <select name="genre" class="form-select" required>
+                    <option value="" disabled selected>Scegli un genere...</option>
+                    {% for genre in genres %}
+                        <option value="{{ genre.id }}">{{ genre.name }}</option>
+                    {% endfor %}
+                </select>
+                <small class="text-muted mt-1 d-block">Nota: Se l'elenco è vuoto, aggiungi prima i generi dall'Admin di Django.</small>
+            </div>
+            <button type="submit" class="btn btn-warning w-100 mt-3 fw-bold">Pubblica nel Catalogo</button>
+            <a href="{% url 'song_list' %}" class="btn btn-outline-secondary w-100 mt-2">Torna al catalogo</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

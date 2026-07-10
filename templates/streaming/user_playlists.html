@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Le Mie Playlist</h2>
+    <a href="{% url 'create_playlist' %}" class="btn btn-success"><i class="fas fa-plus me-2"></i>Crea Nuova Playlist</a>
+</div>
+
+<div class="row">
+    {% for playlist in playlists %}
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-start border-success border-4">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold text-success">{{ playlist.name }}</h4>
+                    <p class="text-muted small">Creata il: {{ playlist.created_at|date:"d/m/Y H:i" }}</p>
+                    <hr>
+                    <h6>Brani inclusi:</h6>
+                    <ul class="list-group list-group-flush">
+                        {% for song in playlist.songs.all %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                                <span><strong>{{ song.title }}</strong> - {{ song.artist }}</span>
+                                <span class="badge bg-light text-dark border">{{ song.genre.name }}</span>
+                            </li>
+                        {% empty %}
+                            <li class="list-group-item text-muted bg-transparent italic">Nessuna canzone in questa playlist.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center py-5 card bg-white">
+            <p class="text-muted fs-5">Non hai ancora creato nessuna playlist personale.</p>
+            <a href="{% url 'create_playlist' %}" class="btn btn-success btn-lg px-4">Inizia Ora</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

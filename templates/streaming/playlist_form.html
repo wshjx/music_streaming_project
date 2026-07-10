@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 card p-4 shadow">
+        <h3 class="mb-4 text-success"><i class="fas fa-list shadow-sm p-2 rounded-circle bg-success text-white me-2"></i>Nuova Playlist</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nome della Playlist</label>
+                {{ form.name }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold d-block mb-2">Seleziona le Canzoni da inserire:</label>
+                <div class="border rounded p-3 bg-light" style="max-height: 250px; overflow-y: auto;">
+                    {{ form.songs }}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success w-100 mt-3">Salva Playlist</button>
+            <a href="{% url 'user_playlists' %}" class="btn btn-outline-secondary w-100 mt-2">Annulla</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

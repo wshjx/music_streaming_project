@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Catalogo Musicale</h2>
+    <form method="get" class="d-flex w-50">
+        <input class="form-control me-2" type="search" name="q" placeholder="Cerca titolo o artista..." aria-label="Search">
+        <button class="btn btn-dark" type="submit">Cerca</button>
+    </form>
+</div>
+
+<div class="row">
+    {% for song in songs %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ song.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ song.artist }}</h6>
+                    <span class="badge bg-secondary mb-3">{{ song.genre.name }}</span>
+                    <div class="bg-dark text-white p-2 rounded d-flex align-items-center justify-content-between">
+                        <small><i class="fas fa-play me-2 text-success"></i> Streaming simulato...</small>
+                        <span class="badge bg-dark text-muted">{{ song.duration|default:"3:45" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted fs-4">Nessun brano trovato nel catalogo.</p>
+            {% if user.role == 'curator' %}
+                <a href="{% url 'add_song' %}" class="btn btn-primary">Carica la prima canzone</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
